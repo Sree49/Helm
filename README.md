@@ -104,7 +104,7 @@ add IAM role to ec2 instance- administrator access.
 
 Refer--https://github.com/aws-samples/eks-workshop/issues/734
 
-eksctl create cluster --name python-app --region ap-southeast-2 --node-type t3.micro --nodes 2
+eksctl create cluster --name python-app --region ap-southeast-2 --node-type t3.micro --nodes 3
 
 5-- Verify Cluster with below command
 
@@ -128,8 +128,39 @@ helm create python-app
 
 sudo apt install docker.io
 
-docker login
+docker login -u sreenija4363
+
+docker build -t python-app .
+
+docker tag python-app sreenija4363/python-flask-rest-api-project:python-app
+
+docker push sreenija4363/python-flask-rest-api-project:python-app
+
+git clone https://github.com/Sree49/Helm.git
+
+for local check run image and check- docker run -p 9001:9001 python-app
 
 
+Modify Helm chart details:
+
+replicacount to 2
+
+image repository change
+
+servicetype: nodeport
+
+helm install releasename foldername
+
+helm install pythonapp python-app
+
+kubectl get pods
+
+kubectl get svc
+
+kubectl get nodes -o wide
+
+http://<external-node-ip>:port/hello
+
+open port from node instances security group.
 
 
