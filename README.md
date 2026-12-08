@@ -1,5 +1,66 @@
 Helm:
 
+Commands:
+
+Chart, Repo, Release
+
+Helm helps you manage applications on a Kubernetes cluster.
+
+Helm manages Helm Charts (YAML files bundled together) in Kubernetes.
+
+A Helm chart is a collection of files that describe a set of Kubernetes resources. It acts as a package for your Kubernetes application, similar to a DEB or RPM file in Linux.
+
+Components of a Chart:
+
+Chart.yaml: Metadata about the chart (name, version, etc.). \
+values.yaml: Default configuration values. \
+templates/: Directory containing Kubernetes manifests as templates. \
+charts/: Directory for chart dependencies. \
+README.md: Optional documentation.
+
+A Helm repository is a place where Helm charts are stored and shared. It’s similar to a package repository in Linux (like APT or YUM repos).
+
+A Helm release is a specific instance of a chart that has been deployed to your Kubernetes cluster. You can think of it as a deployed version of your application.
+
+helm repo add bitnami https://charts.bitnami.com/bitnami
+
+helm repo update bitnami 
+
+helm install <release-name> bitnami/nginx
+
+helm search repo bitnami
+
+helm search repo bitnami | grep nginx  
+
+helm list
+
+helm uninstall <release-name>
+
+Preview: helm template my-nginx bitnami/nginx
+
+Upgrade the release: helm upgrade my-nginx bitnami/nginx --set service.type=NodePort
+
+Check the upgrade status: helm status my-nginx
+
+helm rollback releasename revisionnumber 
+
+helm install releasename  —debug —dry-run foldername
+
+helm lint name
+
+helm create name
+
+Update data and then save to chart
+
+helm package name
+
+helm repo index .
+
+helm show values repo/chart-name
+
+helm install releasename repo/name -n namespace —set image.tag=3
+
+
 
 Install ec2 and setup aws eks cluster:
 
@@ -43,12 +104,63 @@ add IAM role to ec2 instance- administrator access.
 
 Refer--https://github.com/aws-samples/eks-workshop/issues/734
 
-eksctl create cluster --name python-app --region ap-southeast-2 --node-type t3.micro --nodes 3 
+eksctl create cluster --name python-app --region ap-southeast-2 --node-type t3.micro --nodes 3
 
 5-- Verify Cluster with below command
 
 kubectl get nodes
 
 kubectl get svc
+
+6-- Helm install
+
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+
+chmod 700 get_helm.sh
+
+./get_helm.sh
+
+helm version
+
+helm create python-app
+
+7-- Install docker
+
+sudo apt install docker.io
+
+docker login -u sreenija4363
+
+docker build -t python-app .
+
+docker tag python-app sreenija4363/python-flask-rest-api-project:python-app
+
+docker push sreenija4363/python-flask-rest-api-project:python-app
+
+git clone https://github.com/Sree49/Helm.git
+
+for local check run image and check- docker run -p 9001:9001 python-app
+
+
+Modify Helm chart details:
+
+replicacount to 2
+
+image repository change
+
+servicetype: nodeport
+
+helm install releasename foldername
+
+helm install pythonapp python-app
+
+kubectl get pods
+
+kubectl get svc
+
+kubectl get nodes -o wide
+
+http://<external-node-ip>:port/hello
+
+open port from node instances security group.
 
 
