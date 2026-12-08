@@ -172,3 +172,85 @@ App:
 <img src="./images/app.png" alt="app" width="400">
 
 
+Helm File:
+
+You can bundle several Helm Charts into a Single Helmfile to manage your kubernetes eco system. 
+
+Helmfile helps you to keep isolation between the different environments(developemnt, staging, production)
+
+It can help you to identify the differences between the new changes which you want to apply against the existing running deployment inside kubernetes cluster.
+
+Install HelmFile:
+
+wget https://github.com/roboll/helmfile/releases/download/v0.144.0/helmfile_linux_amd64
+
+mv helmfile_linux_amd64 helmfile
+
+chmod 777 helmfile 
+
+sudo mv helmfile /usr/local/bin
+
+helmfile --version
+
+install: \
+vi helmfile.yaml
+
+--- \
+releases:
+
+  - name: releasename\
+    chart: ./foldername \
+    installed: true
+
+helmfile sync
+
+uninstall:\
+vi helmfile.yaml:
+
+--- \
+releases:
+
+  - name: releasename\
+    chart: ./foldername \
+    installed: false
+
+helmfile sync
+
+install helm chart on github repository
+
+install helm-git plugin:
+
+helm plugin install https://github.com/aslafy-z/helm-git.git
+
+--- \
+repositories: \
+  - name: Helm \
+    url: git+https://github.com/rahulwagh/helmchart@helloworld?ref=master&sparse=0
+
+releases:
+
+  - name: helloworld \
+    chart: helloworld/helloworld \
+    installed: false
+
+helmfile sync
+
+multiple helm chart:
+
+---  \
+releases:
+
+  - name: helloworld1  \
+    chart: ./helloworld1 \
+    installed: true
+
+  - name: helloworld2 \
+    chart: ./helloworld2 \
+    installed: true
+
+
+
+
+
+
+
