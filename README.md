@@ -163,4 +163,12 @@ http://<external-node-ip>:port/hello
 
 open port from node instances security group.
 
+App:
+
+<img src="./images/helm.png" alt="helm" width="400">
+
+<img src="./images/eks.png" alt="eks" width="400">
+
+<img src="./images/app.png" alt="app" width="400">
+
 
